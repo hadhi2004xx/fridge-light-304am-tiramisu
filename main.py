@@ -20,8 +20,10 @@ def compose(scene):
         f"with {scene['utensil']}: '{scene['excuse']}.' "
         f"You'll blame {scene['blamed']} at breakfast; {scene['turn']}."
     )
+    assert line == line.strip(), "no padding around the witnessed line"
     assert "\n" not in line, "entry must be one line"
     assert 1 <= len(line) <= 160, f"entry is {len(line)} chars, cap is 160"
+    assert scene["time"] in line and scene["blamed"] in line
     return line
 
 
